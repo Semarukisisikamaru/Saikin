@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>すきま細菌学</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>body{margin:0;background:#f5f4fa;color:#1c1828;font:16px/1.7 sans-serif}main{max-width:680px;margin:auto;padding:20px 16px}@media(prefers-color-scheme:dark){body{background:#15131e;color:#eee}}</style></head><body><main id="app"><p>読み込んでいます。</p></main>
+<script>
+// ▼ この1行の「ここにURL」を、GASのウェブアプリのURL（末尾が /exec）に置き換える
+var SAIKIN_URL='https://script.google.com/macros/s/AKfycbyCD5_bwgslHBB4ICjVvB6KTh16w1KFnbUTTZ9P4LExZjaAMwSrh9SgywvXhWf1aGzH/exec';
+
+SAIKIN_URL=SAIKIN_URL.trim();
+(function(){
+function start(t){var s=document.createElement('script');s.textContent=t;document.body.appendChild(s)}
+function fail(m){document.getElementById('app').innerHTML='<p>'+(typeof m=='string'?m:'読み込めませんでした。通信状況を確認して、ページを開き直してください。')+'</p>'}
+function open_(z){var b=atob(z.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+if(!/^https:\/\/script\.google\.com\/macros\/s\/[-\w]+\/exec$/.test(SAIKIN_URL))return fail('GASのURLがまだ正しく設定されていません。index.html の「ここにURL」を、末尾が /exec のURLに置き換えてください。');
+var c=null,q=window.DecompressionStream?'':'&plain=1';try{c=JSON.parse(localStorage.getItem('saikinApp'))}catch(e){}
+function get(v){return fetch(SAIKIN_URL+'?app=1'+q+'&v='+(v||''),{credentials:'omit'}).then(function(r){return r.json()})}
+function keep(b){try{localStorage.setItem('saikinApp',JSON.stringify(b))}catch(e){}}
+function first(){get('').then(function(b){if(q)return start(b.t);return open_(b.z).then(function(t){keep(b);start(t)})}).catch(fail)}
+// 2回目からは端末に残した版ですぐ開き、新しい版があれば次に開いたときに使う
+if(c&&c.z&&!q)open_(c.z).then(function(t){start(t);get(c.v).then(function(b){if(b.z)keep(b)}).catch(function(){})},first);else first()
+})();
+</script></body></html>
